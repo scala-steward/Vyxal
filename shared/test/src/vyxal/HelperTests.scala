@@ -8,6 +8,18 @@ import org.scalatest.Checkpoints.Checkpoint
 class HelperTests extends VyxalTests:
   def vSeq(elems: VAny*) = elems
 
+  describe("Indexing") {
+    it("should wrap negative indices on lazy lists") {
+      given Context = VyxalTests.testContext()
+      val lst: Seq[VAny] = LazyList(VNum(1), VNum(2), VNum(3), VNum(4))
+      val cp = Checkpoint()
+      cp { assertResult(VNum(4))(lst.index(VNum(-1))) }
+      cp { assertResult(VNum(1))(lst.index(VNum(-4))) }
+      cp { assertResult(VNum(3))(lst.index(VNum(-6))) }
+      cp.reportAll()
+    }
+  }
+
   describe("Partitions") {
     it("should partition infinite lists", Slow) {
       given Context = VyxalTests.testContext()
