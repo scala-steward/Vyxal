@@ -58,7 +58,8 @@ extension (self: Seq[VAny])
   private def indexBig(ind: BigInt): VAny =
     if self.isEmpty then return 0
 
-    var pos = if ind < 0 then ind % self.length else ind
+    // BigInt.mod is always non-negative, unlike %, so -1 wraps to length - 1
+    var pos = if ind < 0 then ind.mod(self.length) else ind
     var temp = self
     while pos >= Int.MaxValue do
       // Instead of using modulo, reset the list if out of bounds
